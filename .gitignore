@@ -1,0 +1,15 @@
+# ملفات نظام التشغيل والمحررات
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# أسرار محلية (لا ترفع مفاتيح حقيقية أبداً)
+.env
+.env.*
+!.env.example
+js/config.local.js
+
+# مخرجات مؤقتة
+*.log
+.tmp/

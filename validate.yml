@@ -1,0 +1,22 @@
+name: Validate Konooz Lughati
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: فحص بنك الأسئلة والملفات
+        run: python3 scripts/validate.py
+      - name: فحص صحة صيغة JavaScript
+        run: |
+          for f in js/*.js; do node --check "$f"; done
